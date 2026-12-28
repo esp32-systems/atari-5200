@@ -197,6 +197,24 @@ def Commands(work):
         Check("KEYPAD, PORTS, MOUSE",link("KEYPAD 0 5") == "OK" and link("KEYPAD 0") == "OK" and link("KEYPAD 0 x").startswith("ERR") and link("PORTS 2") == "OK 2" and
               link("PORTS 3").startswith("ERR") and link("MOUSEIS 2") == "OK 2" and link("MOUSE 5 FFFB 1") == "OK")
         Check("PEEK",bytes.fromhex(link("PEEK 300 8").split()[-1])[4:] == bytes([ 8,9,8,9 ]))
+        #
+        #      A gamepad : four axes, a hat, and 12 buttons. It is a DualShock's number, so 1-4 are left, bottom, right, top.
+        #
+        pad = bytes.fromhex("05010905A10109300931093209351500 26FF0075089504 8102 0939 1500 2507 7504 9501 8142 0509 1901 290C 1500 2501 7501 950C 8102 C0".replace(" ",""))
+        link("STICK 0");link("PORTS 4");link("MOUSEIS 0");link("RESET")
+        link("REPORT D 54C09CC " + pad.hex())
+        def Pad(x = 128,y = 128,x2 = 128,y2 = 128,hat = 8,buttons = 0):
+            link("REPORT G 54C09CC " + (bytes([ x,y,x2,y2 ]) + struct.pack("<H",hat | buttons << 4)).hex());time.sleep(0.1)
+            chips = bytes.fromhex(link("CHIPS")[3:].replace(" ",""))
+            return list(chips[16:20])
+        with open(os.path.join(work,"p.a52"),"wb") as f: f.write(Cartridge("lda #4 : sta $c01f : lda #2 : sta $e80f\nloop: lda $c010 : sta $300 : lda $e80f : sta $301 : lda $e809 : sta $302 : jmp loop"))
+        link("CART " + b"/p.a52".hex());time.sleep(0.2)
+        Check("A gamepad's stick is as far as it is pushed",Pad() == [ 114 ] * 4 and Pad(255,0) == [ 222,6,114,114 ] and 120 < Pad(160)[0] < 160,str(Pad(160)))
+        Check("Its cross, and the right stick as the second's",Pad(hat = 6) == [ 6,114,114,114 ] and Pad(x2 = 255,y2 = 0) == [ 114,114,222,6 ],str(Pad(x2 = 255,y2 = 0)))
+        def Seen(buttons):
+            Pad(buttons = buttons);m = bytes.fromhex(link("PEEK 300 3").split()[-1]);Pad();return m[0],m[1] >> 3 & 1,(m[2] >> 1) & 15
+        got = Seen(2),Seen(4)[1],Seen(0x200)[2],Seen(0x100)[2],Seen(1)[2],Seen(8)[2]
+        Check("Its buttons : both kinds, START, PAUSE, * and #",got[0][:2] == (0,1) and got[1:] == (0,12,8,3,1),str(got))
     finally:
         p.terminate();p.wait()
 
