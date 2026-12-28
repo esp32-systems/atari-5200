@@ -46,7 +46,8 @@ static int ports = 4;
 static int64_t lineStart = 0;
 static int used = 0;                                                                // Of the 6502's cycles in this line. In turbo, there are rate for each
 static int rate = 1,budget = 0;
-static bool running = false;                                                        // The CPU is
+static bool running = false;                                                        // The CPU is,
+static uint64_t ranFrom = 0;                                                        // and its count of cycles then
 static int artifacts = 0;                                                           // As GTIA has it
 static bool isHalted = false;                                                       // By WSYNC
 static int64_t askedAt = NEVER;                                                     // When POKEY's interrupt went on
@@ -94,7 +95,7 @@ static inline int _CycleOf(int n) {
  */
 static inline int _Cycle(int left) { return _CycleOf(running ? used + budget - left - 1 : used); }
 
-int64_t KEEPINRAM(MCHClock)(void) { return lineStart + _CycleOf(used); }
+int64_t KEEPINRAM(MCHClock)(void) { return lineStart + _CycleOf(running ? used + (int)(m6502.totalCycles - ranFrom) : used); } // (It is stopped, in the debugger.)
 
 // *******************************************************************************************
 //
@@ -183,7 +184,7 @@ static void KEEPINRAM(_RunTo)(int cycle) {
         while (n < a->free && a->freeAt[n] < to) n++;
         budget = isLate ? 1 : n * rate - used;
         if (budget <= 0) budget = 1;
-        running = true;
+        running = true;ranFrom = m6502.totalCycles;
         #ifdef CPU_DEBUGGER
         const int done = DBGExecute(budget);
         #else

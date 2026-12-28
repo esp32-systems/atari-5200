@@ -99,7 +99,7 @@ static int _Limit(int n,int most) { return (n < -most) ? -most : (n > most) ? mo
 void PADMoveMouse(int dx,int dy,int buttons) {
     movedX += dx;movedY += dy;mouseButtons = buttons;
     mouseX = _Limit(mouseX + dx * MOUSE_STICK_BY,MOST * 4);mouseY = _Limit(mouseY + dy * MOUSE_STICK_BY,MOST * 4);
-    if (buttons & 2) mouseX = mouseY = 0;                                           // The middle one
+    if (buttons & 4) mouseX = mouseY = 0;                                           // The middle one
 }
 
 // *******************************************************************************************
@@ -152,7 +152,7 @@ void PADUpdate(void) {
         if (typed != PAD_NONE && n == (isShift ? 1 : 0)) key = typed;
         if (n == 0 && mouse != MOUSE_NONE) {
             if (mouseButtons & 1) bits |= PAD_FIRE;
-            if (mouseButtons & 4) bits |= PAD_TOP;
+            if (mouseButtons & 2) bits |= PAD_TOP;
         }
         if (n == 0 && mouse == MOUSE_BALL) {                                        // Two frames together, as a mouse's movement is lumpy
             ballX = (ballX + movedX * BALL_BY) / 2;ballY = (ballY + movedY * BALL_BY) / 2;

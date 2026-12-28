@@ -195,7 +195,7 @@ def Commands(work):
         pots = bytes.fromhex(link("CHIPS")[3:].replace(" ",""))[16:18]
         Check("STICK, and CHIPS",pots in (bytes([ 0x10,0xE0 ]),bytes([ 228,228 ])) and link("STICK 0 FF 0").startswith("ERR"),pots.hex())
         Check("KEYPAD, PORTS, MOUSE",link("KEYPAD 0 5") == "OK" and link("KEYPAD 0") == "OK" and link("KEYPAD 0 x").startswith("ERR") and link("PORTS 2") == "OK 2" and
-              link("PORTS 3").startswith("ERR") and link("MOUSE 2") == "OK 2")
+              link("PORTS 3").startswith("ERR") and link("MOUSEIS 2") == "OK 2" and link("MOUSE 5 FFFB 1") == "OK")
         Check("PEEK",bytes.fromhex(link("PEEK 300 8").split()[-1])[4:] == bytes([ 8,9,8,9 ]))
     finally:
         p.terminate();p.wait()

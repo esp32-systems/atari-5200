@@ -43,7 +43,8 @@
 //      JOYSTICK <n> <bits>         Hold a controller, 0 to 3 : 1 up, 2 down, 4 left, 8 right, 10 bottom button, 20 top button
 //      STICK <n> <x> <y>           Hold its stick there, 0 to E4 each way (72 is the middle), or let go if there is no place
 //      KEYPAD <n> [<key>]          Hold a key, 0-9 * # s(tart) p(ause) r(eset), or let go
-//      MOUSE [<n>]                 OK <n> : 0 not used, 1 the stick, 2 the trak-ball
+//      MOUSEIS [<n>]               OK <n> : 0 not used, 1 the stick, 2 the trak-ball
+//      MOUSE <x> <y> [<buttons>]   Move it (16 bits, signed), with buttons down : 1 left, 2 right, 4 middle
 //      PAUSE, RESUME               Stop and start it  
 //      RUN <frames>                Run that many frames, then pause
 //      SPEED [n]                   OK <n> : times real speed, 0 flat out
@@ -384,6 +385,14 @@ static void _Turbo(void) {
 }
 
 static void _Mouse(void) {
+    uint32_t dx,dy,buttons = 0;
+    if (!_Number(1,&dx) || !_Number(2,&dy)) { _Error("numbers",0);return; }
+    _Number(3,&buttons);
+    PADMoveMouse((int16_t)dx,(int16_t)dy,buttons);
+    _Reply("OK");
+}
+
+static void _MouseIs(void) {
     uint32_t n;
     if (_Number(1,&n)) { if (n >= PAD_MICE) { _Error("arguments",0);return; } PADSetMouse(n); }
     _Reply("OK");_AddText(" %X",PADGetMouse());
@@ -544,6 +553,7 @@ static void _Execute(void) {
     else if (strcmp(word,"KIND") == 0) _Kind();
     else if (strcmp(word,"PORTS") == 0) _Ports();
     else if (strcmp(word,"MOUSE") == 0) _Mouse();
+    else if (strcmp(word,"MOUSEIS") == 0) _MouseIs();
     else if (strcmp(word,"STICK") == 0) _Stick();
     else if (strcmp(word,"KEYPAD") == 0) _Keypad();
     else if (strcmp(word,"CHIPS") == 0) _Chips();

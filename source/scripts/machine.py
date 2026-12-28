@@ -20,7 +20,7 @@ from control import *
 NAME = "the 5200"
 GREETING = "ATARI5200CONTROL"
 ROMS = "atari-5200"
-HAS = "try turbo sound network profile load joy"
+HAS = "try turbo sound network profile load joy mouse"
 REGISTERS = [ "A","X","Y","S","P","PC" ]
 FLAGS = ("P","NV-BDIZC")
 JOYSTICK = { "up":1,"down":2,"left":4,"right":8,"fire":16,"top":32 }
@@ -28,7 +28,7 @@ PLAYERS = { "1":"0","2":"1","3":"2","4":"3" }
 START_DIRECTORY = "/atari-5200"
 KINDS = [ "auto","4k","8k","one","two","32k","bounty","bounty2","super" ]
 MICE = [ "none","stick","ball" ]
-KEYS = { "start":"s","pause":"p","reset":"r" }
+KEYPAD = { "start":"s","pause":"p","reset":"r" }
 
 def OneOf(link,command,names,words):
     if words and words[0].lower() not in names: raise ControlError("it is one of " + " ".join(names))
@@ -55,13 +55,13 @@ def Reset(link,storage,words,args):
 def Ports(link,storage,words,args):
     print(int(link.Command("PORTS",*words),16),"controllers")
 
-@Command("mouse [none | stick | ball]","show or set what the mouse is","input",(0,1))
-def Mouse(link,storage,words,args):
-    print(MICE[int(OneOf(link,"MOUSE",MICE,words),16)])
+@Command("mouseis [none | stick | ball]","show or set what the mouse is","input",(0,1))
+def MouseIs(link,storage,words,args):
+    print(MICE[int(OneOf(link,"MOUSEIS",MICE,words),16)])
 
 @Command("keypad <key> [controller]","press 0-9 * # start pause or reset, on controller 1 to 4","input",(1,2))
 def Keypad(link,storage,words,args):
-    key = KEYS.get(words[0].lower(),words[0])
+    key = KEYPAD.get(words[0].lower(),words[0])
     player = PLAYERS.get(words[1] if len(words) > 1 else "1")
     if len(key) != 1 or player is None: raise ControlError("usage : keypad <key> [controller]")
     link.Command("KEYPAD",player,key)
