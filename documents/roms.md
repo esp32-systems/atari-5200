@@ -5,7 +5,7 @@ They are copyright, and aren't here.
 **`/5200/system/` on the SD card**, each as a file of its own, with the name it has below.
 
 - They can be sent to a board that is running, even one that is waiting for them : `python3 source/scripts/control.py roms`.
-- **On the PC** the "SD card" is the `-storage` directory, so it is `roms/atari-5200/` in that. If they aren't there, `build/roms/atari-5200/`, beside the program, is looked in.
+- **On the PC** the "SD card" is the `-storage` directory, so it is `5200/system/` in that. If they aren't there, `build/roms/5200/`, beside the program, is looked in.
 
 **Either will do.** If only one is there, that is the console it is.
 
