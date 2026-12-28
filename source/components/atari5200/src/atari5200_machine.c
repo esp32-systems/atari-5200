@@ -38,6 +38,7 @@
 #define NEVER           (INT64_MAX / 2)
 #define WSYNC           (10)                                                        // Registers
 #define CONSOL          (31)
+#define IS_ANTIC(a)     (((a) >> 8) == 0xD4)
 
 ATARI5200 atari;
 static ROMFILE roms[MCH_ROMS];
@@ -122,7 +123,7 @@ uint8_t KEEPINRAM(MCHReadChip)(uint16_t a,int left) {
         case 0xC:
             GTIRun(&atari.gtia,cycle * 2 + DRAW_LATE);
             return GTIRead(&atari.gtia,a & 31);
-        case 0xD:   return (a >= 0xD400) ? ANTRead(&atari.antic,a & 15,cycle) : 0xFF;
+        case 0xD:   return IS_ANTIC(a) ? ANTRead(&atari.antic,a & 15,cycle) : 0xFF;
         case 0xE:   return (a >= 0xE800) ? POKRead(&atari.pokey,a & 15,lineStart + cycle) : 0xFF;
         default: {
             const uint8_t d = MEMGet(a);
@@ -140,7 +141,7 @@ void KEEPINRAM(MCHWriteChip)(uint16_t a,uint8_t d,int left) {
         GTIRun(&atari.gtia,cycle * 2 + DRAW_LATE);
         GTIWrite(&atari.gtia,a & 31,d);
         if ((a & 31) == CONSOL) { PADSelect(d,now);M6502StopExecution(); }
-    } else if (a >= 0xD400 && a < 0xE000) {
+    } else if (IS_ANTIC(a)) {
         if ((a & 15) == WSYNC) { isHalted = true;M6502StopExecution(); } else ANTWrite(&atari.antic,a & 15,d);
     } else if (a >= 0xE800) {
         POKWrite(&atari.pokey,a & 15,d,now);

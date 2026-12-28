@@ -15,11 +15,11 @@
 //          $0000-$3FFF     RAM
 //          $4000-$BFFF     The cartridge
 //          $C000-$CFFF     The GTIA
-//          $D400-$DFFF     ANTIC
+//          $D400-$D4FF     ANTIC
 //          $E800-$EFFF     POKEY
 //          $F000-$FFFF     The console's 2K ROM, twice
 //
-//      Nothing is at $D000 or $E000.
+//      Nothing is at $D000, $D500 or $E000. (Bounty Bob Strikes Back writes to $D500, and that mustn't get to ANTIC.)
 //
 
 #include <stdlib.h>
