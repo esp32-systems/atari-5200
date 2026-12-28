@@ -99,6 +99,12 @@ int main(void) {
     _Check("It says which television it is for",(GTIRead(&g,20) & 0x0E) == 0x0E && (GTIReset(&g,true),GTIRead(&g,20) & 0x0E) == 0);
     g.consoleKeys = 6;
     _Check("START reads as 0",GTIRead(&g,31) == 6);
+    GTISetTrigger(&g,2,true);
+    const bool pressed = GTIRead(&g,18) == 0 && GTIRead(&g,17) == 1;
+    GTISetTrigger(&g,2,false);
+    const bool free = GTIRead(&g,18) == 1;
+    GTIWrite(&g,GRACTL,4);GTISetTrigger(&g,2,true);GTISetTrigger(&g,2,false);
+    _Check("A trigger, which GRACTL can keep until it is told not to",pressed && free && GTIRead(&g,18) == 0 && (GTIWrite(&g,GRACTL,0),GTIRead(&g,18)) == 1);
     printf("GTIA %s\n",failed ? "FAILED" : "passed");
     return failed != 0;
 }

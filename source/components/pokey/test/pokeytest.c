@@ -116,15 +116,43 @@ int main(void) {
     POKReceive(&p,0x43);
     _Check("A byte that comes is an interrupt. A second, unread, is an overrun",arrived && !(POKRead(&p,15,5002) & 0x20));
 
-    POKWrite(&p,POK_IRQEN,POK_KEY,6000);
-    POKKey(&p,0x3F,true);
-    ok = POKInterrupt(&p) && POKRead(&p,9,6001) == 0x3F && (POKRead(&p,15,6001) & 0x0C) == 0;
-    POKKey(&p,-1,false);
-    _Check("A key is an interrupt, and is down until it is let go",ok && (POKRead(&p,15,6002) & 0x0C) == 0x0C);
+    //
+    //      The keypad. Key 5's codes are $0A, $0B, $2A and $2B, of the 64 that are looked at in 64 lines.
+    //
+    POKReset(&p,0);
+    POKWrite(&p,POK_SKCTL,2,0);POKWrite(&p,POK_IRQEN,POK_KEY | POK_BREAK,0);
+    POKKeypad(&p,5,false,0);
+    int64_t at = 0;
+    int count = 0,codes = 0;
+    for (;at < 114 * 640;at += 114) {
+        POKRun(&p,at);
+        if (!POKInterrupt(&p)) continue;
+        count++;codes |= 1 << ((POKRead(&p,9,at) == 0x0B) ? 0 : (POKRead(&p,9,at) == 0x2B) ? 1 : 2);
+        POKWrite(&p,POK_IRQEN,0,at);POKWrite(&p,POK_IRQEN,POK_KEY | POK_BREAK,at);
+    }
+    _Check("A key is seen every 32 lines, as the second of each pair of codes",count == 20 && codes == 3);
+    POKKeypad(&p,-1,false,at);
+    POKRun(&p,at += 114 * 64);
+    _Check("and not when it is let go",!POKInterrupt(&p) && (POKRead(&p,15,at) & 4));
+    POKWrite(&p,POK_SKCTL,3,at);
+    POKKeypad(&p,5,false,at);
+    count = 0;
+    for (const int64_t end = at + 114 * 640;at < end;at += 114) {
+        POKRun(&p,at);
+        if (POKInterrupt(&p)) { count++;POKWrite(&p,POK_IRQEN,0,at);POKWrite(&p,POK_IRQEN,POK_KEY | POK_BREAK,at); }
+    }
+    _Check("With debounce it is seen once, and stays down",count == 1 && !(POKRead(&p,15,at) & 4));
+    POKKeypad(&p,-1,false,at);
+    at += 114 * 200;
+    _Check("until it is let go",(POKRead(&p,15,at) & 4) != 0);
+    POKWrite(&p,POK_SKCTL,2,at);
+    POKKeypad(&p,5,true,at);
+    POKRun(&p,at += 114 * 100);
+    _Check("The top button is BREAK, SHIFT and CONTROL",(POKRead(&p,POK_IRQEN,at) & (POK_BREAK | POK_KEY)) == 0 && (POKRead(&p,15,at) & 8) == 0 && (POKRead(&p,9,at) & 0xDF) == 0xCB);
 
-    p.paddle[2] = 100;POKWrite(&p,POK_POTGO,0,10000);
-    _Check("A paddle counts lines",POKRead(&p,2,10000 + 114 * 50) == 50 && (POKRead(&p,8,10000 + 114 * 50) & 4) &&
-           POKRead(&p,2,10000 + 114 * 150) == 100 && !(POKRead(&p,8,10000 + 114 * 150) & 4));
+    p.pot[2] = 100;at += 1000;POKWrite(&p,POK_POTGO,0,at);p.pot[2] = 30;
+    _Check("A stick counts lines, and is where it was at POTGO",POKRead(&p,2,at + 114 * 50) == 50 && (POKRead(&p,8,at + 114 * 50) & 4) &&
+           POKRead(&p,2,at + 114 * 150) == 100 && !(POKRead(&p,8,at + 114 * 150) & 4));
 
     //
     //      A square wave is half a turn each period.
