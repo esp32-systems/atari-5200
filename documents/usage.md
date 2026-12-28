@@ -115,3 +115,7 @@ A `.car` file has a header that says. Others are plain, whatever they are called
 ```
 control.py shot   save the display, as shot.png
 ```
+
+## The launcher
+
+On a board with the launcher, which keeps several systems in its flash, **Shift-Pause goes to the launcher's menu**. The machine is stopped at once, as when the board is reset. Without the launcher it does nothing.

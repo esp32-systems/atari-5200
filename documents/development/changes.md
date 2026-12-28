@@ -1,5 +1,9 @@
 # Changes, newest first
 
+## 28th December 2026 : version 1.2
+
+- **Shift-Pause goes to the launcher's menu**, on a board that has the launcher.
+
 ## 1.1
 
 28th December 2026. Cartridges go in `/5200` on the SD card, where the list starts. The settings are there too, and not in `/atari-5200`, so they have to be chosen again. The ROMs stay in `/roms/atari-5200`.
