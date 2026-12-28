@@ -21,4 +21,4 @@
 
 ## Speed
 
-It hasn't been run on the board, so there is nothing to say yet.
+On the board it is at full speed : 60 pictures a second, all of them drawn. Bosconian (512K), Bounty Bob and Robotron use between a third and a half of one of the two processors.

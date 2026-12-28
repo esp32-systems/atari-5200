@@ -1,6 +1,6 @@
 # What was tried
 
-28th December 2026, all on the PC. **Nothing has been run on the board**, and nobody has listened to the sound.
+28th December 2026. What is below was on the PC. On the board, Bosconian (512K), Bounty Bob and Robotron were measured, at full speed, and its owner tried it and passed it.
 
 ## The tests
 

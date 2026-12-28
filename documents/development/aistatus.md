@@ -2,9 +2,9 @@
 
 For whoever picks this up. Read it first, then `plans.md`.
 
-**It works on the PC, and compiles for the board, where it has never been run.** It is an Atari 5200, with four sockets for controllers or two. All 215 cartridges of the owner's collection were run, and all but a few get to their games : see `../validation.md`. What is left is in `../todo.md`.
+**It works on the PC and on the board, where its owner has tried it and passed it.** It is an Atari 5200, with four sockets for controllers or two. All 215 cartridges of the owner's collection were run, and all but a few get to their games : see `../validation.md`. What is left is in `../todo.md`.
 
-It isn't on GitHub, and nothing is released. All the commits are local.
+It is at https://github.com/esp32-systems/atari-5200, and version 1.0 is its first release.
 
 ## The rules
 

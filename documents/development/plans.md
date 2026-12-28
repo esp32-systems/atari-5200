@@ -23,8 +23,8 @@ On 28th December 2026 : an emulator of the Atari 5200, of the same design as the
 - [x] 6. It fits on the board, and compiles for it with no warnings
 - [x] 7. All of the collection run, and its pictures looked at
 - [x] 8. The documents
-- [ ] 9. Run it on the board
-- [ ] 10. GitHub, and version 1.0
+- [x] 9. Run it on the board
+- [x] 10. GitHub, and version 1.0
 
 ## Put off till later
 
