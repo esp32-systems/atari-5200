@@ -20,8 +20,10 @@
 //      It looks at one of 64 keys in each line, over and over, but only 4 of the 6 bits of a key's number are wired to the 5200's
 //      controllers : so it finds each key four times, in two pairs. The logic is that of the Atari 800, which has 64 keys, and
 //      wants to see one twice before it believes it. With that turned off (as it is on the 5200) the second of a pair does, and
-//      the key is seen again every 32 lines. With it on, no key is seen at all : but it can be turned on after one is, and then
-//      it waits until the key is up.
+//      the key is seen again every 32 lines. It can be turned on after one is, and then it waits until the key is up.
+//
+//      The Altirra manual says that no key is seen at all if it is left on, as the other codes of the same key look like another
+//      key. Some games that were converted from Atari's computers (Claim Jumper, Livewire) leave it on, so here they are ignored.
 //
 //      The top button is wired where SHIFT, CONTROL and BREAK are, so it is all three.
 //
@@ -30,7 +32,6 @@
 //      The sound is in pokey_sound.c.
 //
 //      (From atari-8-bit's pokey.c, which has a keyboard.)
-//
 //
 
 #include <string.h>
@@ -106,7 +107,7 @@ static void KEEPINRAM(_Look)(POKEY *p) {
                 p->keyCode = n | (p->isShiftDown ? 0x40 : 0) | (p->isControlDown ? 0x80 : 0);
                 p->isKeyDown = true;p->scanState = SCAN_DOWN;
                 p->irqWaiting |= POK_KEY & p->irqEnabled;
-            } else if (isSame || isDown) p->scanState = SCAN_UP;
+            } else if (isSame) p->scanState = SCAN_UP;                              // (See the top about another code that is down here.)
             break;
         case SCAN_DOWN:     if (isSame && !isDown) p->scanState = SCAN_GOING;break;
         case SCAN_GOING:
