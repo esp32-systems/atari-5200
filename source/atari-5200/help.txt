@@ -1,0 +1,24 @@
+  -load <file>       a cartridge from the PC, not the storage : .a52, .bin, .rom, .car,
+                     or a .zip with one in it
+  -start <path>      one on the storage
+  -kind <name>       what kind it is, if it is taken for the wrong one : 4k 8k one two
+                     32k bounty bounty2 super (one and two : 16K in that many chips)
+  -ports <n>         the console with 4 sockets for controllers, or the one with 2
+  -mouse <what>      none, stick or ball
+  -right <what>      a gamepad's right stick : none, two (controller 2) or keypad
+  -stays             sticks stay where they are left, as real ones do
+  -artifacts         the colours an NTSC television makes of high resolution : -artifacts2
+                     is the other way round
+  -turbo             the 6502 as fast as it will go
+  -speed <n>         run at n times the speed, 1-16 ; 0 is flat out
+  -frames <n>        run for n frames, then close
+  -press <text>      what to press, and when : "60:s 70:- 100:rf" is START for 10 frames,
+                     then right and the bottom button. Also u d l t 0-9 * # p(ause) e (reset),
+                     and / before the next controller's
+  -screenshot <file> save the display (a PPM file) when it closes
+  -pictures <n> <f>  save it every n frames, as f0.ppm, f1.ppm ...
+  -samples <file>    save the sound : 16 bits, left and right
+  -dump <file>       save the 16K of RAM when it closes
+  -debug             start stopped, in the debugger (Scroll Lock)
+
+Example : atari-5200 -load game.a52
