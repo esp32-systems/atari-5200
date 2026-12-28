@@ -40,6 +40,7 @@ static uint8_t *ram;
 static const uint8_t *readPage[PAGES];
 static uint8_t *writePage[PAGES];
 static const uint8_t *allPage[PAGES];                                               // The same as readPage, but with those that are watched. NULL is only for chips
+static const uint8_t *codePage[PAGES];                                              // For instructions, which don't change the banks. Never NULL
 static uint8_t nowhere[PAGES],empty[PAGES];
 
 bool MEMInitialise(void) {
@@ -57,7 +58,7 @@ const uint8_t *const *MEMGetAnticPages(void) { return allPage; }
 
 void KEEPINRAM(MEMMap)(int page,int pages,const uint8_t *from,bool isWatched) {
     for (int p = 0;p < pages;p++) {
-        allPage[page + p] = (from == NULL) ? empty : from + p * PAGES;
+        allPage[page + p] = codePage[page + p] = (from == NULL) ? empty : from + p * PAGES;
         readPage[page + p] = isWatched ? NULL : allPage[page + p];
         writePage[page + p] = isWatched ? NULL : nowhere;
     }
@@ -72,6 +73,7 @@ void MEMReset(const uint8_t *rom) {
         const bool isChip = p >= CARTRIDGE_END && p < CHIPS_END;
         const uint8_t *from = (p < RAM_PAGES) ? ram + p * PAGES : (p < CARTRIDGE_END) ? empty : isChip ? NULL : rom + (p % ROM_PAGES) * PAGES;
         readPage[p] = allPage[p] = from;
+        codePage[p] = (from == NULL) ? empty : from;
         writePage[p] = (p < RAM_PAGES) ? ram + p * PAGES : isChip ? NULL : nowhere;
     }
 }
@@ -103,20 +105,12 @@ static const int cycles __attribute__((unused)) = 0,opCycles __attribute__((unus
 #define M6502_WRITE(ad,d)   { const uint32_t _a = (ad);uint8_t *_p = writePage[_a >> 8]; \
                               if (__builtin_expect(_p != NULL,1)) _p[_a & 0xFF] = (d); \
                               else { MCHWriteChip(_a,(d),LEFT);M6502_RELOAD_LINES(); } }
-#define M6502_FETCH(ad)     ({ const uint32_t _f = (ad);const uint8_t *_q = readPage[_f >> 8]; \
-                               __builtin_expect(_q != NULL,1) ? _q[_f & 0xFF] : _FetchClosely(_f); })
+#define M6502_FETCH(ad)     ({ const uint32_t _f = (ad);codePage[_f >> 8][_f & 0xFF]; })
 #define M6502_READ_ZP(a)    (ram[a])
 #define M6502_WRITE_ZP(a,d) { ram[a] = (d); }
 #define M6502_READ_STACK(a) (ram[a])
 #define M6502_WRITE_STACK(a,d) { ram[a] = (d); }
 #define M6502_LOCAL_LINES
 #define M6502_THREADED
-
-static uint8_t KEEPINRAM(_FetchClosely)(uint16_t a) {
-    if (allPage[a >> 8] == NULL) return 0xFF;
-    const uint8_t d = MEMGet(a);
-    CARAccess(a);
-    return d;
-}
 
 #include "m6502_execute.h"
