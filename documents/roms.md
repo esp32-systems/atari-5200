@@ -16,7 +16,7 @@ They are copyright, and aren't here.
 
 The sums are of the files that the owner supplied, on 28th December 2026. They weren't compared with others.
 
-If you have them in a zip file or a directory, whatever they are called, this finds them by their sums and puts them in `build/roms/atari-5200` :
+If you have them in a zip file or a directory, whatever they are called, this finds them by their sums and puts them in `build/roms/5200` :
 
 ```
 python3 source/scripts/getroms.py <zip file or directory>
