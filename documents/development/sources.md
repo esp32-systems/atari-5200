@@ -1,35 +1,39 @@
 # Sources
 
-**No code was copied from any source in the first table** : they were read for facts, or run to compare with.
+**No code was copied from any source in the first table** : they were read for facts.
 
 | Source | What was taken from it |
 | --- | --- |
-| The XL's OS, disassembled | How it reads a tape, and measures its speed |
-| Koronis Rift's loader, disassembled | How a game uses the serial port itself |
-| MAME 0.289 | Run, to compare pictures of six programs with. Its Atari draws by the line, so it is no guide to what happens in the middle of one |
-| SingleStepTests' 6502 | Tests of each instruction. Downloaded by the test |
+| [Altirra Hardware Reference Manual](https://www.virtualdub.org/downloads/Altirra%20Hardware%20Reference%20Manual.pdf), by Avery Lee | The 5200's addresses, keypad, sticks, debounce and trak-ball, and how the Super Cart and Bounty Bob change banks |
+| [AtariAge's forum, on the 5200's memory map](https://forums.atariage.com/topic/169971-5200-memory-map/) | Where ANTIC and the GTIA answer |
+| The console's ROM, disassembled | How it starts a cartridge and reads the keypad |
+| Bounty Bob Strikes Back, Claim Jumper, Livewire and others, disassembled where they went wrong | ANTIC isn't at $D500, banks change for writes, and games that leave the debounce on |
+| Klaus Dormann's and SingleStepTests' 6502 tests | Tests of each instruction. Downloaded by the test |
 
-The rest of `hardware.md` is generally known, and was borne out by programs working.
+Atari800 and Altirra are GPL, and their code wasn't used.
 
-What the ROMs are is in `../roms.md`. They are not free to publish, and aren't in the repository. Nor are the programs that it was tried with.
+What the ROMs are is in `../roms.md`. They are not free to publish, and aren't in the repository. Nor are the cartridges that it was tried with.
 
 ## Code from the owner's other projects
 
+As they were on 28th December 2026.
+
 | | From | |
 | --- | --- | --- |
-| `environment`, `runtime`, `scripts`, `cpu6502`, `control`, `roms`, `display`, `usb`, `hid`, `keyboard`, `sound`, `storage`, `network`, `common`, the menu and settings | `oric`, v1.0 (`114fd6f`), which had most of it from `commodore-128` | Names changed, and the commands and menu are the Atari's |
-| `atari_run.c`, `atari_video.c`, `atari_sound.c` | `oric`'s | The queues and timing |
+| `antic`, `gtia`, `pokey`, `atari5200_machine.c`, `_video.c`, `_sound.c` | `atari-8-bit` | The 5200's addresses and controllers. No PIA, keyboard, disks or tapes |
+| `cpu6502` | `creativision` | It is under the MIT licence. atari-8-bit's is under the GPL |
+| `archive`, `input.c`, `menu.c`, `settings.c` | `nes` | The commands and menu are the 5200's |
+| `environment`, `runtime`, `scripts`, `control`, `roms`, `display`, `usb`, `hid`, `keyboard`, `sound`, `storage`, `network`, `common` | `atari-8-bit` and `components` | Names changed |
 
-`antic`, `gtia`, `pokey`, `pia`, `tape`, and the rest of `atari`, are new.
+`atari5200_memory.c`, `_cartridge.c` and `_controller.c` are new.
 
 ## Code by others
 
 | | |
 | --- | --- |
-| `cpu6502` (`m65_execute.h`, `m65_state.c`) | Partly from xemu, by LGB. **GPL v2 or later**, so the whole program is GPL |
 | `display/src/lt8912b.c`, `esp_lcd_lt8912b.h` | Espressif's HDMI bridge driver, Apache 2.0 |
 | `common/src/font.c` | The font, from the Neo6502 firmware, MIT |
-| `storage/src/usbkey.c` | By Veselin Sladkov and the owner. It has no licence notice |
+| `storage/src/usbkey.c` | By Veselin Sladkov and the owner |
 | TinyUSB, ESP-IDF, esp_codec_dev | Downloaded when building |
 
-**The licence is GPL version 3** (`LICENSE`), as the C128's is, with the parts by others in `NOTICE`.
+**The licence is MIT** (`LICENSE`), with the parts by others in `NOTICE`.

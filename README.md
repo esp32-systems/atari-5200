@@ -1,15 +1,16 @@
-# Atari 400, 800, 800XL, 130XE and XEGS
+# Atari 5200
 
-An emulator for the Olimex ESP32-P4-PC board and the PC. It is an Atari 130XE, or a 65XE, 800XL, 600XL, 1200XL, 800, 400 or XEGS.
+An emulator of Atari's 5200 console, for the Olimex ESP32-P4-PC board and the PC. It is the one with four sockets for controllers, or the one with two.
 
 | | |
 | --- | --- |
 | [Installing it](documents/install.md) | On the board, Linux or Windows |
-| [Using it](documents/usage.md) | The keys, the menu, and building it |
+| [Using it](documents/usage.md) | The keys, gamepads, the menu, and building it |
 | [ROMs](documents/roms.md) | Which it needs, and where they go |
 | [Enhancements](documents/enhancements.md) | What a real one didn't have |
 | [Limits](documents/limits.md) | What it doesn't do |
 | [What it was checked with](documents/validation.md) | |
+| [Controlling it from a PC](documents/control.md) | |
 | [To do](documents/todo.md) | |
 
 `documents/components` describes the parts, and `documents/development` how it is worked on.

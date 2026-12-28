@@ -17,7 +17,7 @@
 #
 import glob,os,shutil,subprocess,sys,tempfile
 
-REPOSITORY = "esp32-systems/atari-8-bit"
+REPOSITORY = "esp32-systems/atari-5200"
 NAME = "atari-5200-board"
 
 def Esptool():

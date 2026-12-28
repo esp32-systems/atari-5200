@@ -2,18 +2,23 @@
 
 ## What it hasn't got
 
-- Printers, modems and light pens.
-- A second POKEY, or more memory than a 130XE's.
-- Disks that are copy protected (`.atx`), and drives with their own fast ways of sending.
-- Every kind of cartridge : it knows plain ones, OSS's, Williams's, the XEGS's and Atarimax's.
-- Tapes with odd signals (parts of a `.cas` file called `fsk ` or `pwms`), which a few protected ones have.
-- The 5200.
+- **PAL.** The 5200 was only sold where television was NTSC.
+- The voice and the VCS adapter, which plug into the cartridge's or the expansion socket.
+- Kinds of cartridge other than those in `usage.md`.
 
 ## What differs
 
 - ANTIC reads a whole line when it starts. A change to the screen's memory in the middle of a line is seen in the next.
+- A cartridge's banks change when the 6502 reads or writes the places that change them, but not when it runs instructions from them. No known one does.
+- **Keys are seen by programs that leave POKEY's debounce on**, though Altirra's manual says that a real console sees none then. Some games converted from Atari's computers, such as Claim Jumper and Livewire, couldn't be started otherwise.
+- What is read where there is nothing is always $FF.
 - The colours are worked out, not measured.
 
-## Speed, on the board
+## Games that don't work
 
-Eight games, and BASIC, all keep to 60 frames a second, with every frame drawn. The machine takes 49 to 63% of core 0 (`validation.md` has each). PAL keeps to 50. In turbo, BASIC is about six times quicker, and International Karate's 6502 twice. A tape loads quickly there too.
+- **As on a real one**, a few early games don't work on the console with two sockets : Pitfall! and Mountain King don't here. Use the one with four.
+- "Magical Fairy Force (Alpha 1)", "B.C.'s Quest For Tires (Atari 8-bit conversion)" and "Boogie Demo" : see `validation.md`.
+
+## Speed
+
+It hasn't been run on the board, so there is nothing to say yet.

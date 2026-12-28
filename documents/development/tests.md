@@ -1,22 +1,22 @@
 # The tests
 
-All run on the PC. None needs the board, or ROMs. GitHub runs them all, each time.
+All run on the PC. None needs the board.
 
 | | Against | How long | |
 | --- | --- | --- | --- |
-| `make -C source/components/cpu6502/test test` | Tests for each opcode | Under a minute | The 6502. It downloads them the first time |
+| `python3 source/tests/atari-5200/run.py` | Worked out | Seconds | The memory map, each kind of cartridge, with and without a header, their banks, the two kinds of 16K, ZIP files, the keypad, sticks, buttons, sockets, trak-ball, the picture, `control.py`'s commands and gamepads. **It needs the console's ROM** (`../roms.md`), and TCP port 6716 |
+| `python3 source/tests/atari-5200/run.py <directory>` | | A minute or two for 200 | The same, then runs every cartridge there, and sees that each draws something |
+| `make -C source/components/cpu6502/test test` | Klaus Dormann's tests, and SingleStepTests | Under a minute | The 6502. It downloads them the first time |
 | `make -C source/components/antic/test test` | Worked out | Seconds | Lines, cycles, scrolling, what is drawn |
 | `make -C source/components/gtia/test test` | Worked out | Seconds | Colours, players, priorities, collisions, changes in a line |
-| `make -C source/components/pokey/test test` | Worked out | Seconds | Timers, noises, the serial port, the keyboard, frequencies |
-| `make -C source/components/pia/test test` | Worked out | Seconds | Ports, control lines, interrupts |
-| `make -C source/components/tape/test test` | Worked out | Seconds | Bytes, times, the signal, odd files |
+| `make -C source/components/pokey/test test` | Worked out | Seconds | Timers, noises, the keypad, the sticks, frequencies |
 
-The first can fail on GitHub because the server that its tests are from is busy (503). Run it again.
+GitHub runs the last four.
 
-Not scripts, but done by hand : starting many programs and looking at the pictures (`../validation.md`), and comparing a few with MAME.
+Done by hand : running the collection and looking at the pictures (`../validation.md`).
 
 A run that ends by itself, and leaves a picture to look at :
 
 ```
-build/atari8 -headless -speed 0 -frames 1300 -type 'PRINT 6*7\n' -screenshot out.ppm
+build/atari-5200 -headless -speed 0 -load game.a52 -press "600:s 630:-" -frames 1200 -screenshot out.ppm
 ```

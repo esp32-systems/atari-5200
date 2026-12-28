@@ -2,50 +2,35 @@
 
 ## What the owner asked for
 
-All on 25th December 2026 :
-
-- "build an atarixl800 emulator in /aux/systems/atari-8-bit using the reference. I will give you roms and games". The reference is `/aux/systems/common/reference.md`.
-- "allow other models".
-- It goes to `esp32-systems/atari-8-bit`, public since version 1.0.
-- "target the atari 130xe instead". So the 130XE is what it is unless told otherwise, and what is tested first.
+On 28th December 2026 : an emulator of the Atari 5200, of the same design as the others, from atari-8-bit's chips. Accurate cycles, every kind of cartridge from 4K to the Super Carts, chosen by itself. The controllers from gamepads, keys and the mouse, with sticks that go to the middle or don't, the keypad, and the trak-ball. Two and four sockets.
 
 ## Decisions
 
-- **The models are a table** : each has its memory, ROMs, and what differs. 400, 800, 1200XL, 600XL, 800XL, 65XE, **130XE** and XEGS, each as PAL or NTSC.
-- The framework is from the Oric's, at its v1.0, which had it from the C128's. The 6502 is too.
-- ANTIC, GTIA, POKEY and the PIA are a component each, and know nothing of the machine.
-- **Disks are real serial ones** : POKEY's serial port, with a drive at the other end. A quick way, which catches the OS's own routine, comes first.
-- MAME's `a130xe` is what it is compared with.
-
-## What is reused
-
-| | From |
-| --- | --- |
-| `environment`, `runtime`, `common`, `display`, `usb`, `hid`, `keyboard`, `sound`, `storage`, `roms`, `network`, `control`, the scripts, the menu and settings | `oric`, v1.0 (114fd6f) |
-| `cpu6502`, with its tests and debugger | The same |
+- The chips are copied from `atari-8-bit`, and changed here.
+- **The 6502 is CreatiVision's**, so that the licence can be MIT.
+- The kind of a 16K cartridge is worked out from its program. A list of checksums was to be the first way, but wasn't needed.
+- Sticks go to the middle unless asked not to, as nearly everybody will use keys or a gamepad.
+- A gamepad's right stick is the second controller if there is only one gamepad, for Robotron: 2084 and Space Dungeon.
+- The mouse isn't used until it is chosen, as moving it by accident would spoil a game.
 
 ## Phases
 
-- [x] 1. This plan, `hardware.md`, `aistatus.md`, and a local repository
-- [x] 2. The framework, renamed. `testdisplay` runs on the PC, and builds for the board
-- [x] 3. The 6502, tested. By itself it wasn't measured on the board : the whole machine takes 49 to 63% of core 0
-- [x] 4. Memory, with the 130XE's banks, the PIA, POKEY's timers, and ANTIC's timing and interrupts. *Done when the ROM waits for a key*
-- [x] 5. The picture and the keyboard. *Done when a typed program runs*
-- [x] 6. Programs (`.xex`), cartridges and disks (`.atr`), the quick way
-- [x] 7. The menu and settings
-- [x] 8. The sound
-- [x] 9a. Disks through the serial port
-- [x] 9b. Tapes (`.cas`)
-- [x] 10. Turbo
-- [x] 11. The other models
-- [x] 12. Real programs, compared with MAME, and what that finds put right
-- [x] 13. The rest of the documents
-- [x] 14. Run it on the board
-- [x] 15. Version 1.0
-- [x] 16. Version 1.1 : empty disks and tapes, and less of core 0
+- [x] 1. The framework, renamed, and a local repository
+- [x] 2. The machine : memory, chips, cartridges. *Done when the collection's games start*
+- [x] 3. The controllers
+- [x] 4. The menu, settings, debugger and `control.py`
+- [x] 5. Tests
+- [x] 6. It fits on the board, and compiles for it with no warnings
+- [x] 7. All of the collection run, and its pictures looked at
+- [x] 8. The documents
+- [ ] 9. Run it on the board
+- [ ] 10. GitHub, and version 1.0
 
 ## Put off till later
 
 | Question | What was done meanwhile |
 | --- | --- |
-| The 130XE's own BASIC, revision C (`co24947a.rom`), wasn't supplied by itself | It is in the XEGS's ROM, which was, and is used from there |
+| A real console sees no key while POKEY's debounce is on, says Altirra's manual, but games converted from Atari's computers want one | The key is seen |
+| What is read where nothing is, on a real one | $FF. "B.C.'s Quest For Tires" runs from there, so it would tell |
+| Why "HANG (hangs the 5200)" hangs a real one | Nothing. It runs here |
+| A line for this in `common/testall.txt`, which is the owner's | None yet : `atari-5200`'s test is `source/tests/atari-5200/run.py` |

@@ -1,7 +1,5 @@
 # The 6502 : `components/cpu6502`
 
-The Oric's, which is the C128's, with every undocumented instruction. It passes all of SingleStepTests' (186,544 tests).
+The CreatiVision's, which is under the MIT licence (atari-8-bit's isn't). It has every undocumented instruction, and passes Klaus Dormann's tests and SingleStepTests'.
 
-`jamLeft` is how many cycles were left when a JAM instruction stopped it. The traps are JAMs, so without this each would take up to a whole line's time.
-
-The debugger (Scroll Lock) is the same too. It also shows the line and cycle, the display list, and what POKEY's interrupts are doing. F3 shows all the RAM, then the 130XE's banks with F6.
+The debugger (Scroll Lock) is the same as in the other emulators. It also shows the line, the cycle in the frame, the display list, POKEY's interrupts, and the cartridge's banks. F3 shows all the RAM, then the ROM.

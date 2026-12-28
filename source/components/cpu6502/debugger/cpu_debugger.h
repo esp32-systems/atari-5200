@@ -10,7 +10,7 @@
 // *******************************************************************************************
 //
 //      Compiled when CPU_DEBUGGER is defined. The machine calls DBGExecute() to run the 6502
-//      at full speed, with the breakpoints in its breakAddress[] : it stops before running one. Scroll
+//      at full speed, unless there is a breakpoint : it stops before running that. Scroll
 //      Lock stops it and shows the debugger's screen ; the runtime's -debug option starts it stopped.
 //
 //      The screen is drawn in the middle of the display's frame buffer, over what is there,

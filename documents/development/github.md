@@ -1,29 +1,27 @@
 # GitHub, and putting it on the board
 
-The repository is https://github.com/esp32-systems/atari-8-bit. `.github/workflows/build.yml` has GitHub build three things, each time `main` is pushed (unless only `development` or `components` documents changed) :
+**It isn't on GitHub yet.** The repository will be https://github.com/esp32-systems/atari-5200. `.github/workflows/build.yml` has GitHub build three things, each time `main` is pushed (unless only `development` or `components` documents changed) :
 
 | | |
 | --- | --- |
-| `atari8-linux` | The program, and SDL3. Built on Ubuntu 24.04, so for that or newer |
-| `atari8-windows` | The program, and SDL3. It is built on Linux, then started on Windows |
-| `atari8-board` | One file for the board, `atari8-board.bin` |
+| `atari-5200-linux` | The program, and SDL3. Built on Ubuntu 24.04, so for that or newer |
+| `atari-5200-windows` | The program, and SDL3. It is built on Linux, then started on Windows |
+| `atari-5200-board` | One file for the board, `atari-5200-board.bin` |
 
-They are at the bottom of the run's page, under "Actions", and are kept for 90 days. Each has the licence and the seven documents, and none has the ROMs.
+They are at the bottom of the run's page, under "Actions", and are kept for 90 days. Each has the licence and the documents.
 
 ## A release
 
 **First check that it basically works, on the PC and on the board** (the owner, 25th December 2026), with the commit that is to be released :
 
-1. On the PC, look at the picture each of these leaves. The first two should say 42, and the third should be a game :
+1. On the PC, look at the picture that this leaves, with any game (`../roms.md`). `-press` starts it :
 
 ```
-build/atari8 -headless -speed 0 -frames 1300 -type 'PRINT 6*7\n' -screenshot 1.ppm
-build/atari8 -model 800 -headless -speed 0 -frames 1300 -type 'PRINT 6*7\n' -screenshot 2.ppm
-build/atari8 -nobasic -load game.atr -headless -speed 0 -frames 1500 -screenshot 3.ppm
+build/atari-5200 -headless -speed 0 -frames 900 -load game.a52 -press "600:s 630:-" -screenshot 1.ppm
 ```
 
-2. Run the six tests in `tests.md`. All should pass.
-3. When GitHub has built it, `python3 source/scripts/flash.py` puts its file on the board, if the owner says that the board can be used. Then the same three, with `control.py` : `reset`, `type`, `shot`, and `cores` for the speed, which should be 60 frames a second.
+2. Run the tests in `tests.md`. All should pass.
+3. When GitHub has built it, `python3 source/scripts/flash.py` puts its file on the board, if the owner says that the board can be used. Then the same, with `control.py` : `start`, `stick`, `shot`, and `cores` for the speed, which should be 60 frames a second.
 
 If all that is right :
 
@@ -41,12 +39,12 @@ That builds them again, and makes a release with all three, the documents and th
 | | |
 | --- | --- |
 | `python3 source/scripts/flash.py` | Fetch GitHub's latest, and put it on the board. It needs `gh`, signed in |
-| `python3 source/scripts/flash.py atari8-board.bin` | A file |
-| `esptool write-flash 0 atari8-board.bin` | The same, with nothing from here : `../install.md` has it for users |
-| `make upload`, in `source/atari8` | Build it here, and send it. Quickest when changing the code |
+| `python3 source/scripts/flash.py atari-5200-board.bin` | A file |
+| `esptool write-flash 0 atari-5200-board.bin` | The same, with nothing from here : `../install.md` has it for users |
+| `make upload`, in `source/atari-5200` | Build it here, and send it. Quickest when changing the code |
 
 The SD card isn't touched. Anything in the flash's `nvs` part is cleared, but nothing is kept there.
 
 ## The Windows version, here
 
-`make windows`, in `source/atari8`, makes `build/windows/atari8.exe`. It needs `gcc-mingw-w64-x86-64`. Wine runs it.
+`make windows`, in `source/atari-5200`, makes `build/windows/atari-5200.exe`. It needs `gcc-mingw-w64-x86-64`. Wine runs it.

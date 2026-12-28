@@ -24,24 +24,22 @@ Numbers are in hex (`$` or `0x` may go before them, `#` for decimal), but counts
 | `rm <file> ...` | delete files, or empty directories |
 | `mv <old> <new>` | rename a file |
 | `mkdir <dir>` | make a directory |
-| `roms [local dir]` | put the ROMs in /roms/atari8 (from build/roms/atari8) |
+| `roms [local dir]` | put the ROMs in /roms/atari-5200 (from build/roms/atari-5200) |
 
 ## Disks, tapes and cartridges
 
 | Command | What it does |
 | --- | --- |
-| `start [name \| -]` | what program is in, or start one that is on the storage |
-| `disk [drive] [name \| -]` | what is in the drives (a b c d), or change it |
-| `eject [drive]` | take a disk out |
-| `tape [name \| -]` | what tape is in and where it is, or change it |
-| `rewind` | the tape |
+| `cart [name \| -]` | what cartridge is in, or change it |
+| `start <file>` | put in a cartridge that is on the storage, and start it |
+| `kind [auto \| 4k \| 8k \| one \| two \| 32k \| bounty \| bounty2 \| super]` | show or set the cartridge's kind (one, two : 16K in that many chips). Then reset |
 | `try <local>` | copy a file from the PC to the storage, and start it |
 
 ## The machine
 
 | Command | What it does |
 | --- | --- |
-| `reset [model] [pal \| ntsc] [basic \| nobasic]` | turn it off and on, perhaps as another : 130xe 65xe 800xl 600xl 1200xl 800 400 xegs |
+| `reset` | turn it off and on |
 | `pause` | stop it |
 | `resume` | and let it go on |
 | `run <frames>` | run that many frames (in decimal), then pause |
@@ -49,6 +47,7 @@ Numbers are in hex (`$` or `0x` may go before them, `#` for decimal), but counts
 | `speed [n]` | show or set the speed : 1-16 times, 0 flat out |
 | `bench [seconds]` | run flat out for a time (default 10) : its speed |
 | `cores [seconds] [speed]` | what each core is doing (default : 10 seconds, real speed) |
+| `ports [4 \| 2]` | show or set how many controllers the console has. Then reset |
 | `turbo [0 \| 1]` | the CPU faster than the real one |
 | `sound` | what was played in the last 10ms |
 | `network` | its state, and its address |
@@ -60,7 +59,7 @@ Numbers are in hex (`$` or `0x` may go before them, `#` for decimal), but counts
 | --- | --- |
 | `peek <address> [count]` | show memory, as the CPU sees it |
 | `poke <address> <byte> ...` | change memory |
-| `chips` | POKEY's registers, the PIA's, and some of ANTIC's |
+| `chips` | POKEY's registers and pots, and ANTIC's |
 | `regs [reg=value ...]` | show the registers, or change them (A X Y S P PC) |
 | `load <local> [address] [go]` | put a program from the PC in memory, and start it there |
 
@@ -69,18 +68,18 @@ Numbers are in hex (`$` or `0x` may go before them, `#` for decimal), but counts
 | Command | What it does |
 | --- | --- |
 | `key <keys> ...` | press keys, one after another. Those joined with + go together (ctrl+shift+a) ; scroll is the debugger's |
-| `resetkey` | press RESET |
-| `console <keys> ...` | press start, select or option, one after another. Those joined with + go together |
-| `type <text>` | type it ; \n is RETURN |
-| `joy [player] <moves> ...` | move a joystick : up down left right fire, one after another. Those joined with + go together (left+fire), and left:20 holds it for 20 frames, left:0 until the next |
+| `mouseis [none \| stick \| ball]` | show or set what the mouse is |
+| `keypad <key> [controller]` | press 0-9 * # start pause or reset, on controller 1 to 4 |
+| `stick <across> <down> [controller]` | hold a stick there (0-228, 114 is the middle), or "stick free" |
+| `joy [player] <moves> ...` | move a joystick : up down left right fire top, one after another. Those joined with + go together (left+fire), and left:20 holds it for 20 frames, left:0 until the next |
+| `mouse <across> <down> [buttons]` | move the mouse, with buttons down (1 left, 2 right, 4 middle) |
 
 ## The picture
 
 | Command | What it does |
 | --- | --- |
 | `shot [local]` | save the display, as a PNG file (default shot.png), or a .ppm |
-| `screen` | the text on the screen |
 
-Old words that still work : `play` (try), `program` (start), `text` (screen).
+Old words that still work : `cartridge` (cart), `play` (try), `program` (start).
 
 A script can use it too : `import control`, `link = control.Link("tcp:localhost:6565")`, then `control.Run(link,[ "type","hello\n" ])`.
