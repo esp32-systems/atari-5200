@@ -149,18 +149,18 @@ static void _Waiting(void) {
     CTLUpdate();
     if (COMClock() - last < 1000) return;
     last = COMClock();
-    if (ROMTryAgain(MCH_NAME,&roms[ROM_TWO])) roms[ROM_FOUR].isOptional = true;
+    if (ROMTryAgain(MCH_DIRECTORY,&roms[ROM_TWO])) roms[ROM_FOUR].isOptional = true;
 }
 
 /**
  * @brief      One of the two ROMs has to be there. If neither is, wait for one.
  */
 static bool _LoadROMs(void) {
-    if (!ROMLoad(MCH_NAME,roms,CTLUpdate)) return false;
+    if (!ROMLoad(MCH_DIRECTORY,roms,CTLUpdate)) return false;
     if (roms[ROM_FOUR].data == NULL && roms[ROM_TWO].data == NULL) {
         roms[ROM_FOUR].isOptional = false;
         CTLSetWaiting(true);
-        if (!ROMLoad(MCH_NAME,roms,_Waiting)) return false;
+        if (!ROMLoad(MCH_DIRECTORY,roms,_Waiting)) return false;
         CTLSetWaiting(false);
     }
     MCHSetROMs(roms);

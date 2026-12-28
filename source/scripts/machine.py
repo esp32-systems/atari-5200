@@ -19,7 +19,7 @@ from control import *
 
 NAME = "the 5200"
 GREETING = "ATARI5200CONTROL"
-ROMS = "atari-5200"
+ROMS = "5200"
 HAS = "try turbo sound network profile load joy mouse"
 REGISTERS = [ "A","X","Y","S","P","PC" ]
 FLAGS = ("P","NV-BDIZC")

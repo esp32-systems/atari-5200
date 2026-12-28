@@ -29,9 +29,9 @@ If you build it yourself, the file is `source/atari-5200/build/board/p4/firmware
 ### Adding the ROM and games
 
 1. Put the board's SD card in your PC.
-2. Make a folder on it called `roms`, and inside that a folder called `atari-5200`.
-3. Copy the ROM, `co19156.u8`, into the `atari-5200` folder. (Or `co19156a.a8` : see `roms.md`.)
-4. Make a folder called `5200` beside `roms`, and copy your games (`.a52`, `.bin`, `.car`, or `.zip` files with one in each) into it.
+2. Make a folder on it called `5200`, and inside that a folder called `system`.
+3. Copy the ROM, `co19156.u8`, into the `system` folder. (Or `co19156a.a8` : see `roms.md`.)
+4. Copy your games (`.a52`, `.bin`, `.car`, or `.zip` files with one in each) into the `5200` folder.
 5. Put the card back in the board and restart it. It shows a list of the games.
 
 If the ROM is missing, the screen tells you. Restart the board after adding it.
@@ -53,7 +53,7 @@ sudo usermod -aG dialout $USER
 There is nothing to install: the emulator runs from its own folder.
 
 1. Unpack the Windows download into a folder, such as `C:\atari-5200`. Keep `atari-5200.exe` and `SDL3.dll` together.
-2. In that folder, make a folder called `roms`, and inside that a folder called `atari-5200`.
+2. In that folder, make a folder called `roms`, and inside that a folder called `5200`.
 3. Copy the ROM and your games into it.
 4. Double-click `atari-5200.exe`. It shows a list of the games. Choose one with the arrow keys, and press Return.
 
