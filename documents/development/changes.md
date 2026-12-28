@@ -1,5 +1,9 @@
 # Changes, newest first
 
+## 1.1
+
+28th December 2026. Cartridges go in `/5200` on the SD card, where the list starts. The settings are there too, and not in `/atari-5200`, so they have to be chosen again. The ROMs stay in `/roms/atari-5200`.
+
 ## 1.0
 
 28th December 2026. The first version.

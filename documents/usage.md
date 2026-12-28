@@ -80,7 +80,7 @@ The first gamepad is controller 1, the next controller 2, and so on.
 | Gamepad's right stick | Not used, controller 2, or the keypad |
 | Volume, 6502, Speed | 6502 is turbo, or not |
 
-What you choose is kept in `atari-5200.cfg`, which on the board is in `/atari-5200` on the SD card.
+What you choose is kept in `atari-5200.cfg`, which on the board is in `/5200` on the SD card.
 
 ## Cartridges
 

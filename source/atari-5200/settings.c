@@ -28,8 +28,8 @@
 #define DIRECTORY       "/"
 #define FILE_NAME       "/" MCH_NAME ".cfg"
 #else
-#define DIRECTORY       "/" MCH_NAME
-#define FILE_NAME       "/" MCH_NAME "/" MCH_NAME ".cfg"              // The rest of the card is for other things.
+#define DIRECTORY       "/5200"
+#define FILE_NAME       "/5200/" MCH_NAME ".cfg"                              // The rest of the card is for other things.
 #endif
 #define FILE_SIZE       (2048)                                                      // The most that is read
 #define USUAL_VOLUME    (70)
