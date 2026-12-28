@@ -19,13 +19,13 @@ from control import *
 
 NAME = "the 5200"
 GREETING = "ATARI5200CONTROL"
-ROMS = "5200"
+ROMS = "atari-5200"
 HAS = "try turbo sound network profile load joy mouse"
 REGISTERS = [ "A","X","Y","S","P","PC" ]
 FLAGS = ("P","NV-BDIZC")
 JOYSTICK = { "up":1,"down":2,"left":4,"right":8,"fire":16,"top":32 }
 PLAYERS = { "1":"0","2":"1","3":"2","4":"3" }
-START_DIRECTORY = "/5200"
+START_DIRECTORY = "/atari-5200"
 KINDS = [ "auto","4k","8k","one","two","32k","bounty","bounty2","super" ]
 MICE = [ "none","stick","ball" ]
 KEYPAD = { "start":"s","pause":"p","reset":"r" }

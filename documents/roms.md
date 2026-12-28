@@ -2,10 +2,10 @@
 
 They are copyright, and aren't here.
 
-**`/5200/system/` on the SD card**, each as a file of its own, with the name it has below.
+**`/atari-5200/system/` on the SD card**, each as a file of its own, with the name it has below.
 
 - They can be sent to a board that is running, even one that is waiting for them : `python3 source/scripts/control.py roms`.
-- **On the PC** the "SD card" is the `-storage` directory, so it is `5200/system/` in that. If they aren't there, `build/roms/5200/`, beside the program, is looked in.
+- **On the PC** the "SD card" is the `-storage` directory, so it is `atari-5200/system/` in that. If they aren't there, `build/roms/atari-5200/`, beside the program, is looked in.
 
 **Either will do.** If only one is there, that is the console it is.
 
@@ -16,7 +16,7 @@ They are copyright, and aren't here.
 
 The sums are of the files that the owner supplied, on 28th December 2026. They weren't compared with others.
 
-If you have them in a zip file or a directory, whatever they are called, this finds them by their sums and puts them in `build/roms/5200` :
+If you have them in a zip file or a directory, whatever they are called, this finds them by their sums and puts them in `build/roms/atari-5200` :
 
 ```
 python3 source/scripts/getroms.py <zip file or directory>
@@ -26,4 +26,4 @@ There is no official place to download them. They can be read from a console's o
 
 ## Cartridges
 
-They are copyright too, but for some written since by people who give them away. Put them in `/5200` on the card, where the menu looks first. They can be anywhere else on it too. `usage.md` has the kinds.
+They are copyright too, but for some written since by people who give them away. Put them in `/atari-5200` on the card, where the menu looks first. They can be anywhere else on it too. `usage.md` has the kinds.
