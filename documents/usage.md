@@ -69,7 +69,7 @@ The first gamepad is controller 1, the next controller 2, and so on.
 
 | | |
 | --- | --- |
-| Cartridge | A list. A letter goes to the first name that starts with it. Choosing one starts it |
+| Cartridge | A list. A letter or a digit goes to the next name that starts with it. Choosing one starts it |
 | Its kind | It is worked out. If it is wrong, change it, then turn it off and on |
 | Turn it off and on | |
 | Console | 4 controllers or 2 |
