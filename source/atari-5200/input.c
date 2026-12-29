@@ -46,6 +46,7 @@ static const char *presses = NULL;                                              
 static void _KeyChanged(uint8_t code,uint8_t modifiers,bool isDown) {               // (This is in the keyboard's task.)
     if (!isDown || MENKey(code)) return;
     #ifdef CPU_DEBUGGER
+    DBGKeyPressed(code);
     if (DBGIsStopped()) return;                                                     // They are the debugger's.
     #endif
     if (code == KEY_ESC && (modifiers & CTRL)) powerWanted = true;
