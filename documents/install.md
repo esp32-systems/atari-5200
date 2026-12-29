@@ -29,8 +29,8 @@ If you build it yourself, the file is `source/atari-5200/build/board/p4/firmware
 ### Adding the ROM and games
 
 1. Put the board's SD card in your PC.
-2. Make a folder on it called `atari-5200`, and inside that a folder called `system`.
-3. Copy the ROM, `co19156.u8`, into the `system` folder. (Or `co19156a.a8` : see `roms.md`.)
+2. Make a folder on it called `systems`, inside that one called `roms`, and inside that one called `atari-5200`.
+3. Copy the ROM, `co19156.u8`, into the `atari-5200` folder. (Or `co19156a.a8` : see `roms.md`.)
 4. Copy your games (`.a52`, `.bin`, `.car`, or `.zip` files with one in each) into the `atari-5200` folder.
 5. Put the card back in the board and restart it. It shows a list of the games.
 

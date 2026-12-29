@@ -13,7 +13,7 @@
 #       python3 getroms.py <zip file or directory> [directory]
 #
 #       The second is build/roms/atari-5200 if not given, where the PC's emulator looks as well as in
-#       /atari-5200/system on its storage. "control.py roms" sends them from there to the SD card. They are
+#       /systems/roms/atari-5200 on its storage. "control.py roms" sends them from there to the SD card. They are
 #       known by their SHA-256. Any that aren't there are listed. See documents/roms.md.
 #
 import hashlib,os,sys,zipfile

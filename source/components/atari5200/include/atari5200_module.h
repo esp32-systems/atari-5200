@@ -19,7 +19,7 @@
 #include "roms_module.h"
 
 #define MCH_NAME        "atari-5200"                                                // Its settings' file
-#define MCH_DIRECTORY   "atari-5200"                                                // Its games, and in "system" its ROM
+#define MCH_DIRECTORY   "atari-5200"                                                // Its games, and its ROM, in STG_ROMS
 #define MCH_MAX_SPEED   (16)
 #define MCH_LINES       (ANT_LAST_LINE - ANT_FIRST_LINE)
 #define MCH_ALL_LINES   (262)
