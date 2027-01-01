@@ -1,4 +1,4 @@
-# The 6502 : `components/cpu6502`
+# The 6502 : `shared/parts/6502-simple`
 
 The CreatiVision's, which is under the MIT licence (atari-8-bit's isn't). It has every undocumented instruction, and passes Klaus Dormann's tests and SingleStepTests'.
 
