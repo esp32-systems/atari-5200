@@ -264,7 +264,7 @@ static void _Browse(void) {
         char *slash = strrchr(directory,'/');
         slash[(slash == directory) ? 1 : 0] = '\0';
     } else {
-        static char *const places[] = { "/" MCH_DIRECTORY,ROMS };
+        static char *const places[] = { "/software/" MCH_DIRECTORY,ROMS };
         strcpy(directory,"/");
         for (int i = 0;i < (int)(sizeof(places) / sizeof(places[0])) && directory[1] == '\0';i++) {
             if (_IsThere(places[i])) strcpy(directory,places[i]);

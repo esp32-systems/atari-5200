@@ -26,4 +26,4 @@ There is no official place to download them. They can be read from a console's o
 
 ## Cartridges
 
-They are copyright too, but for some written since by people who give them away. Put them in `/atari-5200` on the card, where the menu looks first. They can be anywhere else on it too. `usage.md` has the kinds.
+They are copyright too, but for some written since by people who give them away. Put them in `/software/atari-5200` on the card, where the menu looks first. They can be anywhere else on it too. `usage.md` has the kinds.
