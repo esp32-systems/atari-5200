@@ -63,7 +63,7 @@ The first gamepad is controller 1, the next controller 2, and so on.
 
 | | | | |
 | --- | --- | --- | --- |
-| Print Screen | The menu | Ctrl-Escape | Turn it off and on |
+| Ctrl-F11 | The menu | Ctrl-Escape | Turn it off and on |
 | Scroll Lock | The debugger | Ctrl-F12 | Turbo |
 
 ## The menu
@@ -111,7 +111,7 @@ A `.car` file has a header that says. Others are plain, whatever they are called
 
 ## Controlling it from the PC
 
-`source/scripts/control.py` controls the emulator from a PC while it runs : the board, over its USB-C cable, or with `-r` the PC version, if that was started with `-control`. It copies files, starts cartridges, moves the sticks, presses the keypad, takes pictures, reads and changes memory, and measures the speed. [control.md](control.md) has all its commands, as `-h` does.
+`source/scripts/control.py` controls the emulator from a PC while it runs : the board, over its USB-C cable, or with `-r` the PC version, if that was started with `-control`. In the Windows and Linux downloads it is beside the emulator, as `control.py`, and needs Python 3. It copies files, starts cartridges, moves the sticks, presses the keypad, takes pictures, reads and changes memory, and measures the speed. [control.md](control.md) has all its commands, as `-h` does.
 
 ```
 control.py shot   save the display, as shot.png
